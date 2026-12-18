@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #6e0b28 0%, #b81d48 50%, #f5cf6b 100%);
+            background-attachment: fixed;
+            color: #fff8eb;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Мягкое сияние и световые пятна на фоне */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -20%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 224, 130, 0.38) 0%, transparent 42%),
+                radial-gradient(circle at 82% 28%, rgba(255, 190, 90, 0.30) 0%, transparent 45%),
+                radial-gradient(circle at 50% 78%, rgba(255, 235, 170, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(255, 120, 150, 0.22) 0%, transparent 42%);
+            animation: glowShift 9s ease-in-out infinite alternate;
+        }
+
+        /* Дополнительное золотое мерцание поверх */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(255, 245, 200, 0.14) 0%, transparent 65%);
+            animation: softPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes glowShift {
+            0% {
+                transform: translate3d(-2%, -1%, 0) scale(1);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate3d(2%, 2%, 0) scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        @keyframes softPulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 0.95; }
+        }
+
+        section {
+            padding: 70px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 1. Приветствие */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .heart {
+            font-size: 68px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 120, 0.75));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        h1 {
+            font-size: clamp(36px, 7vw, 66px);
+            color: #fff2c6;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            text-shadow:
+                0 3px 14px rgba(60, 4, 20, 0.55),
+                0 0 28px rgba(255, 215, 110, 0.45);
+        }
+
+        .subtitle {
+            font-size: clamp(17px, 2.5vw, 22px);
+            color: #ffeccf;
+            max-width: 580px;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(60, 4, 20, 0.45);
+        }
+
+        .arrow {
+            font-size: 34px;
+            color: #ffd76a;
+            animation: bounce 1.5s infinite;
+            text-shadow: 0 0 16px rgba(255, 215, 106, 0.8);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Заголовки секций */
+        h2 {
+            font-size: clamp(26px, 4vw, 36px);
+            color: #fff4d2;
+            text-align: center;
+            margin-bottom: 38px;
+            text-shadow:
+            0 2px 10px rgba(92, 6, 32, 0.75),
+                0 0 20px rgba(255, 215, 110, 0.4);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* 2. Галерея с подписями */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .photo-card {
+            background: rgba(74, 6, 26, 0.42);
+            border: 1.5px solid rgba(255, 215, 110, 0.55);
+            border-radius: 24px;
+            padding: 12px 12px 16px;
+            box-shadow:
+                0 14px 34px rgba(45, 2, 15, 0.45),
+                0 0 22px rgba(245, 207, 107, 0.16);
+            backdrop-filter: blur(6px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 18px 40px rgba(45, 2, 15, 0.55),
+                0 0 28px rgba(255, 215, 110, 0.38);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+            border: 1px solid rgba(255, 230, 160, 0.35);
+        }
+
+        .photo-card figcaption {
+            margin-top: 13px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffeab3;
+            letter-spacing: 0.2px;
+            text-shadow: 0 1px 6px rgba(50, 2, 16, 0.7);
+        }
+
+        /* 3. Видео */
+        .video-box {
+            max-width: 720px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow:
+                0 20px 48px rgba(45, 2, 15, 0.55),
+                0 0 26px rgba(245, 207, 107, 0.25);
+            border: 3px solid rgba(255, 220, 130, 0.75);
+            background: #1a0209;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            max-height: 480px;
+        }
+
+        /* 4. Послание */
+        .message-card {
+            max-width: 680px;
+            margin: 0 auto;
+            background: rgba(255, 247, 228, 0.95);
+            border: 2px solid #e6b84c;
+            border-radius: 28px;
+            padding: 46px 30px;
+            text-align: center;
+            box-shadow:
+                0 20px 46px rgba(45, 2, 15, 0.45),
+                0 0 30px rgba(255, 215, 110, 0.28);
+        }
+
+        .message-card .icon {
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+
+        .message-card p {
+            font-size: clamp(17px, 2.2vw, 20px);
+            color: #4a0418;
+            margin-bottom: 20px;
+        }
+
+        .message-card .love {
+            font-size: clamp(21px, 3vw, 27px);
+            font-weight: 700;
+            color: #9b1438;
+            margin-bottom: 0;
+        }
+
+        /* Плавное появление при прокрутке */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Приветствие -->
+    <section class="hero">
+        <div class="heart">❤️</div>
+        <h1>С Новым Годом,<br>любимый!</h1>
+        <p class="subtitle">
+            Этот год был особенным, потому что рядом был ты.
+            Листай ниже — здесь кое-что для тебя ✨
+        </p>
+        <div class="arrow">↓</div>
+    </section>
+
+    <!-- 2. Фото с подписями -->
+    <section>
+        <div class="container">
+            <h2 class="reveal">Наши моменты 📸</h2>
+            <div class="gallery">
+                <figure class="photo-card reveal">
+                    <img src="images/photo1.jpg" alt="Наше фото 1">
+                    <figcaption>Я рада, что ты рядом</figcaption>
+                </figure>
+                <figure class="photo-card reveal">
+                    <img src="images/photo2.jpg" alt="Наше фото 2">
+                    <figcaption>Я вижу счастливое будущее</figcaption>
+                </figure>
+
+                <figure class="photo-card reveal">
+                    <img src="images/photo3.jpg" alt="Наше фото 3">
+                    <figcaption>Ты мой котёнок</figcaption>
+                </figure>
+
+                <figure class="photo-card reveal">
+                    <img src="images/photo4.jpg" alt="Наше фото 4">
+                    <figcaption>Ты лучший человек в моей жизни</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Видео (если файла нет — блок сам скроется) -->
+    <section id="video-section">
+        <div class="container">
+            <h2 class="reveal">Видео для тебя 🎥</h2>
+            <div class="video-box reveal">
+                <video controls playsinline poster="images/photo1.jpg">
+                    <source id="video-source" src="videos/greeting.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Послание -->
+    <section>
+        <div class="message-card reveal">
+            <div class="icon">💌</div>
+            <p>
+                Любимый мой котеночек, я поздравляю тебя с новым годом!
+Я безумно рада что провела 2026 год именно с тобой, и безумно надеюсь что все последующие года будет точно также. 
+Я тебя очень сильно люблю, мне словами не описать насколько сильно. Ты являешься именно тем человеком, которому я доверяю на все 100. 
+Рядом с тобой я теряю все страхи, именно рядом с тобой я чувствую себя безумно комфортно. 
+Я часто вспоминаю как мы с тобой были вместе на 3 смене, как я тогда думала что мне не светит ничего кроме дружбы, ахах. Я часто вспоминаю наше костровое, как я тогда хотела остаться рядом с тобой и сильно переживала что после лагеря наше общение прекратится. Я вспоминаю все наши с тобой встречи, вспоминаю поездки в лагерь. Помню, как при виде тебя у меня всегда поднималось настроение. 
+Я безумно рада что нахожусь именно рядом с тобой. В тебе я вижу будущего отца моих детей, вижу семью и счастливое будущее. Уверенна, что мы сделаем всё ради него.
+Спасибо что ты всегда рядом
+            </p>
+            <p class="love">Я тебя очень люблю ❤️</p>
+        </div>
+    </section>
+
+    <script>
+        // Плавное появление блоков при прокрутке
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Если видео нет — скрываем секцию с видео, чтобы не было ошибки
+        const video = document.querySelector('video');
+        const source = document.getElementById('video-source');
+        const videoSection = document.getElementById('video-section');
+
+        video.addEventListener('error', () => { videoSection.style.display = 'none'; }, true);
+        source.addEventListener('error', () => { videoSection.style.display = 'none'; });
+        video.addEventListener('loadedmetadata', () => { videoSection.style.display = 'block'; });
+    </script>
+</body>
+</html>
